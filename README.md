@@ -1,6 +1,6 @@
 # A2UI Support Desk
 
-A demo support-desk app where the **agent generates the interface at runtime**. Instead of shipping a hand-written form, the browser sends a chat message, the agent replies with prose **and an A2UI surface** (a live component tree), and the user interacts with that generated UI. Clicking the button sends a structured action back to the agent, which calls a tool and streams a new confirmation surface.
+A support-desk app where the agent generates the interface at runtime. Instead of shipping a hand-written form, the browser sends a chat message, and the agent replies with prose and an A2UI surface, a live component tree that the user interacts with. Clicking the button sends a structured action back to the agent, which calls a tool and streams a new confirmation surface.
 
 - **Frontend:** Next.js 16 (App Router, React 19, Tailwind CSS 4) + `@a2ui/lit` renderer
 - **Agent:** Genkit 1.44 + `@genkit-ai/a2ui` middleware, DeepSeek model, Express HTTP handler
