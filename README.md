@@ -50,6 +50,9 @@ The browser never talks to the agent directly: Next rewrites `/api/supportAgent`
     ├── next.config.ts    agent proxy, compression
     └── package.json
 ```
+## Demo
+<img width="2285" height="705" alt="image" src="https://github.com/user-attachments/assets/95e35a92-2d27-446a-a8e0-48ea087845a1" />
+<img width="2285" height="705" alt="image" src="https://github.com/user-attachments/assets/2898d8eb-3358-470d-9f82-836b7a39eedb" />
 
 ## Requirements
 
