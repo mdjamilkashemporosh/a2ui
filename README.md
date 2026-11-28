@@ -9,7 +9,6 @@ A demo support-desk app where the **agent generates the interface at runtime**. 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 [![A2UI](https://img.shields.io/badge/protocol-A2UI%20v0.9-4f46e5.svg)](https://a2ui.org/)
-[![Scope](https://img.shields.io/badge/scope-reference%20infrastructure-64748b.svg)](#scope)
 
 ---
 
