@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/* Serves the ligature names used by the A2UI basic-catalog Icon component. */
+@font-face {
+    font-family: "Material Symbols Outlined";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+@theme inline {
+    --font-sans:
+        var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme {
+    --shadow-panel:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 18px 40px -24px rgba(15, 23, 42, 0.25);
+}
+
+:root {
+    color-scheme: light;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background-color: #f8fafc;
+    background-image:
+        radial-gradient(
+            56rem 28rem at 50% -12%,
+            rgba(99, 102, 241, 0.13),
+            transparent 65%
+        ),
+        radial-gradient(
+            40rem 24rem at 105% 4%,
+            rgba(14, 165, 233, 0.1),
+            transparent 60%
+        ),
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ---------------------------------------------------------------- *
+ * Chat affordances
+ * ---------------------------------------------------------------- */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes caret-blink {
+    0%,
+    45% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.streaming-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 3px;
+    vertical-align: -0.15em;
+    border-radius: 999px;
+    background: currentColor;
+    animation: caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes skeleton-sweep {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: #e9eef5;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.8),
+        transparent
+    );
+    animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes dot-bounce {
+    0%,
+    80%,
+    100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+    40% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
+
+.typing-dot {
+    animation: dot-bounce 1.2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes progress-slide {
+    0% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(420%);
+    }
+}
+
+.animate-progress {
+    animation: progress-slide 1.4s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------- *
+ * A2UI surface theming
+ *
+ * The basic catalog exposes CSS variables that pierce the shadow DOM
+ * of every component, so the whole surface is themed from here.
+ * ---------------------------------------------------------------- */
+
+.a2ui-theme {
+    --a2ui-color-background: #f8fafc;
+    --a2ui-color-on-background: #1e293b;
+    --a2ui-text-color-text: #1e293b;
+
+    --a2ui-color-surface: #ffffff;
+    --a2ui-color-on-surface: #0f172a;
+
+    --a2ui-color-primary: #4f46e5;
+    --a2ui-color-primary-light: #6366f1;
+    --a2ui-color-primary-dark: #4338ca;
+    --a2ui-color-primary-hover: #4338ca;
+    --a2ui-color-on-primary: #ffffff;
+
+    --a2ui-color-secondary: #f1f5f9;
+
+    --a2ui-color-border: #e2e8f0;
+    --a2ui-border-width: 1px;
+    --a2ui-border: 1px solid var(--a2ui-color-border);
+    --a2ui-border-radius: 0.75rem;
+
+    --a2ui-color-input: #ffffff;
+    --a2ui-color-on-input: #0f172a;
+
+    --a2ui-grid-base: 0.75rem;
+    --a2ui-font-size: 0.9375rem;
+    --a2ui-font-scale: 1.2;
+    --a2ui-label-font-size: 0.8125rem;
+    --a2ui-label-font-weight: 600;
+    --a2ui-line-height-body: 1.6;
+
+    /* The default stylesheet resolves these at :root, so override them here. */
+    --a2ui-spacing-xs: 0.25rem;
+    --a2ui-spacing-s: 0.375rem;
+    --a2ui-spacing-m: 0.75rem;
+    --a2ui-spacing-l: 1.5rem;
+    --a2ui-spacing-xl: 3rem;
+    --a2ui-font-size-xs: 0.6875rem;
+    --a2ui-font-size-s: 0.8125rem;
+    --a2ui-font-size-m: 0.9375rem;
+    --a2ui-font-size-l: 1.125rem;
+    --a2ui-font-size-xl: 1.375rem;
+    --a2ui-font-size-2xl: 1.75rem;
+
+    /* The card is a layout container inside the chat bubble, not a second card. */
+    --a2ui-card-background: transparent;
+    --a2ui-card-border: none;
+    --a2ui-card-box-shadow: none;
+    --a2ui-card-margin: 0;
+    --a2ui-card-padding: 0;
+
+    --a2ui-button-font-weight: 600;
+    --a2ui-button-border-radius: 0.75rem;
+    --a2ui-button-padding: 0.625rem 1.125rem;
+    --a2ui-button-margin: 0;
+    --a2ui-button-background: var(--a2ui-color-primary);
+    --a2ui-button-border: none;
+    --a2ui-button-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+
+    /* Default-variant buttons read these, so the CTA picks up the brand color. */
+    --a2ui-color-secondary-hover: #4338ca;
+    --a2ui-color-on-secondary: #ffffff;
+
+    --a2ui-textfield-border: 1px solid #dbe3ec;
+    --a2ui-textfield-border-radius: 0.75rem;
+    --a2ui-textfield-padding: 0.625rem 0.875rem;
+    --a2ui-textfield-color-border-focus: #6366f1;
+
+    --a2ui-checkbox-size: 1.0625rem;
+    --a2ui-checkbox-border: 1px solid #cbd5e1;
+    --a2ui-checkbox-border-radius: 0.3125rem;
+    --a2ui-checkbox-background: #ffffff;
+    --a2ui-checkbox-margin: 0;
+    --a2ui-checkbox-label-font-weight: 500;
+
+    --a2ui-icon-size: 1.25rem;
+}
+
+/* The surface renders in the light DOM of its host. */
+.a2ui-host > a2ui-surface {
+    display: block;
+    animation: fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.a2ui-theme a2ui-card {
+    display: block;
+}
+
+/* Form typography and controls */
+.a2ui-theme a2ui-basic-text h1,
+.a2ui-theme a2ui-basic-text h2,
+.a2ui-theme a2ui-basic-text h3,
+.a2ui-theme a2ui-basic-text h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.a2ui-theme a2ui-basic-textfield input,
+.a2ui-theme a2ui-basic-textfield textarea {
+    font-family: inherit;
+    font-size: var(--a2ui-font-size-m);
+    line-height: 1.5;
+    caret-color: var(--a2ui-color-primary);
+    transition:
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.a2ui-theme a2ui-basic-textfield textarea {
+    min-height: 4.5rem;
+}
+
+.a2ui-theme a2ui-basic-textfield input:focus,
+.a2ui-theme a2ui-basic-textfield textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+}
+
+.a2ui-theme a2ui-checkbox input {
+    accent-color: var(--a2ui-color-primary);
+    cursor: pointer;
+}
+
+.a2ui-theme a2ui-basic-button button {
+    font-family: inherit;
+    font-size: var(--a2ui-font-size-m);
+    transition:
+        background-color 120ms ease,
+        box-shadow 120ms ease,
+        transform 120ms ease;
+}
+
+.a2ui-theme a2ui-basic-button button:active {
+    transform: translateY(1px);
+}
+
+.a2ui-theme a2ui-divider hr {
+    border: 0;
+    border-top: 1px solid var(--a2ui-color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .skeleton::after,
+    .typing-dot,
+    .animate-progress,
+    .streaming-caret,
+    .a2ui-host > a2ui-surface {
+        animation: none;
+    }
+}
